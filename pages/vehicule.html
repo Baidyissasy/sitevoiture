@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SenAuto Motors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=64&auto=format&fit=crop&ixlib=rb-4.0.3&s=aaa"
+                    alt="logo" width="36" height="36" class="rounded-circle">
+                <div>
+                    <strong class="text-danger fw-bold">SenAuto </strong>Motors
+                    <div class="small text-muted">Vente & Location de voitures - Sénégal</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="../index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/apropos.html">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./vehicule.html">Véhicules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-linke btn btn-danger text-white fw-bold" href="../pages/reserve.html">Réservation</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section class="py-5 mt-5 voitures-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h1 class="fw-bold">Nos voitures</h1>
+                <p class="text-muted">Des véhicules fiables, adaptés aux routes du Sénégal - garanties et bien équipées.
+                </p>
+            </div>
+            <div class="row mb-3 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input id="searchInput" class="form-control"
+                            placeholder="Rechercher par modèle ou marque (ex: Toyota, Hyundai...)">
+                    </div>
+                </div>
+                <div class="col-md-3 ms-auto text-end">
+                    <select id="typeFilter" class="form-select">
+                        <option value="all">Tous types</option>
+                        <option value="citadine">Citadine</option>
+                        <option value="suv">SUV</option>
+                        <option value="pickup">Pick-up</option>
+                        <option value="luxe">Luxe</option>
+                    </select>
+                </div>
+            </div>
+            <div id="carsGrid" class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/Toyota-removebg-preview.png" class="card-img-top img1" alt="" height="200">
+                        <div class="card-body">
+                            <h5 class="card-title">Toyota Corolla</h5>
+                            <p class="card-text small text-muted">SUV compact, économique et confortable — parfait pour
+                                la conduite urbaine et les trajets interurbains. Climatisation, GPS, assurance.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <strong>À partir de 6 500 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Ford Escape')">Acheter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/hyundai_tucson-removebg-preview.png"class="card-img-top img8" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Hyundai Tucson</h5>
+                            <p class="card-text small text-muted">Citadine économique, maniable et idéale pour se
+                                déplacer en ville. Consommation faible et entretien simple.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <strong>À partir de 5 500 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Ford Escape')">Acheter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/Toyota_hilux-removebg-preview.png"class="card-img-top img9" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Toyota Hilux</h5>
+                            <p class="card-text small text-muted">Pick-up robuste, adapté pour les trajets hors-piste et
+                                le transport léger de marchandises. Idéal pour projets et excursions.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <strong>À partir de 6 000 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Ford Escape')">Acheter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/mercedes-removebg-preview.png"class="card-img-top img10" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Mercedes C-Class</h5>
+                            <p class="card-text small text-muted">Berline de luxe, élégante et confortable pour
+                                déplacements professionnels et événements.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <strong>À partir de 7 000 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Ford Escape')">Acheter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/peugeot-1-removebg-preview.png"class="card-img-top img11" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Peugeot 3008</h5>
+                            <p class="card-text small text-muted">SUV confortable, bonnes performances et espace pour la
+                                famille.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <strong>À partir de 4 500 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Ford Escape')">Acheter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/Renault-removebg-preview.png"class="card-img-top img12" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Renault Duster</h5>
+                            <p class="card-text small text-muted">SUV compact, économique en carburant et simple à
+                                entretenir - très demandé au Sénégal.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <strong>À partir de 3 500 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Ford Escape')">Acheter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/ford_escape-removebg-preview.png" class="card-img-top img13" alt="">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Ford Escape</h5>
+                            <p class="text-muted small"> SUV Compact • 4 places</p>
+                            <p class="mt-auto d-flex justify-content-between align-items-center">
+                                <strong>À partir de 3 000 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Ford Escape')">Acheter</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/toyota land cruiser.png" class="card-img-top img14" alt="">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Toyota Land Cruiser</h5>
+                            <p class="text-muted small">Berline • 5 places</p>
+                            <p class="mt-auto d-flex justify-content-between align-items-center">
+                                <strong>À partir de 6 000 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Toyota Land Cruiser')">Acheter</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/Hyundai2-removebg-preview.png" class="card-img-top img15" alt="" height="">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Hyundai Santa Fe</h5>
+                            <p class="text-muted small">SUV • 7 places</p>
+                            <p class="mt-auto d-flex justify-content-between align-items-center">
+                                <strong>À partir de 8 000 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm"onclick="book('Hyundai Santa Fe')">Acheter</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/mistsubishi_l200-removebg-preview.png" class="card-img-top img16" alt="">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Mitsubishi L200</h5>
+                            <p class="text-muted small">Pick-up robuste et polyvalent.</p>
+                            <p class="mt-auto d-flex justify-content-between align-items-center">
+                                <strong>À partir de 5 000 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Mitsubishi L200')">Acheter</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 car">
+                        <img src="../images/nissan_sentra-removebg-preview.png" class="card-img-top img17" alt="">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Nissan Sentra</h5>
+                            <p class="text-muted small">Berline • 5 places</p>
+                            <p class="mt-auto d-flex justify-content-between align-items-center">
+                                <strong>À partir de 4 000 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Nissan Sentra')">Acheter</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="car-card h-100 shadow border-0 car" data-name="Kia Picanto" data-type="citadine">
+                        <img src="../images/kia_picanto-removebg-preview.png" class="card-img-top img18" alt="">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Kia Picanto</h5>
+                            <p class="text-muted small">Citadine • 5 places</p>
+                            <p class="mt-auto d-flex justify-content-between align-items-center">
+                                <strong>À partir de 6 500 000 FCFA</strong>
+                                <a href="../pages/reserve.html?action=acheter" class="btn btn-outline-danger btn-sm" onclick="book('Kia Picanto')">Acheter</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p>© 2025 SenAuto Motors - Saint-Louis, Sénégal</p>
+    </footer>
+    <script>
+        // 1️⃣ Récupération des éléments
+        const searchInput = document.getElementById("searchInput");
+        const typeFilter = document.getElementById("typeFilter");
+        const cars = document.querySelectorAll(".car-card"); 
+        // ⚠️ Important : chaque voiture doit avoir la classe .car-card
+
+        // 2️⃣ Fonction pour appliquer les filtres
+        function filterCars() {
+            const searchText = searchInput.value.toLowerCase();
+            const selectedType = typeFilter.value;
+
+            cars.forEach(car => {
+                const carName = car.getAttribute("data-name").toLowerCase();  
+                const carType = car.getAttribute("data-type");              
+
+                // Condition d’affichage
+                const matchName = carName.includes(searchText);
+                const matchType = (selectedType === "all" || carType === selectedType);
+
+                // Si les deux conditions sont OK → afficher
+                if (matchName && matchType) {
+                    car.style.display = "block";
+                } else {
+                    car.style.display = "none";
+                }
+            });
+        }
+
+        // 3️⃣ Lancement du filtre quand l’utilisateur tape ou change le type
+        searchInput.addEventListener("input", filterCars);
+        typeFilter.addEventListener("change", filterCars);
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

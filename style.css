@@ -1,0 +1,77 @@
+body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    color: #222;
+}
+.hero-slide {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.hero-overlay {
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.5) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem;
+}
+.nav-link { font-weight: 500; transition: 0.3s; }
+.nav-link.active, .nav-link:hover { color: #C1272D !important; }
+.img1{background-color: rgb(223, 217, 217);}
+.img2{background-color: rgb(141, 199, 247);}
+.img3{background-color: rgb(255, 157, 157);}
+.img4{background-color: rgb(253, 241, 215);}
+.img5{background-color: rgb(145, 143, 143);}
+.img6{background-color: rgb(168, 165, 165);}
+.img8{background-color: #7c7a7aff;}
+.img9{background-color: #cc898bff;}
+.img10{background-color: #bdbbbbff;}
+.img11{background-color: #739972ff;}
+.img12{background-color: #8eb1beff;}
+.img13{background-color: #7b7b7cff;}
+.img14{background-color: #ac6a6aff;}
+.img15{background-color: #7e7878ff;}
+.img16{background-color: #daaf8bff;}
+.img17{background-color: #8eb1beff;}
+.img18{background-color: #9aa2a5ff;}
+.contact, .form-control{
+    box-shadow: 0 0 1px #C1272D;
+}
+.hero-section{
+    max-width: 1300px;
+    margin: auto;
+    width: 100%;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    background: url("./images/cars.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.service-hero {
+    height: 50vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("./images/voitures-audi-rouges-supercar-fond-d-ecran.jpg");
+    background-size: cover;
+    background-position: center;
+    margin-top: 70px;
+}
+.car{
+    border-radius: 1rem;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+.car:hover {
+    transform: translateY(-8px);
+}
+.car
+.service-img {
+    width: 180px;
+    height: auto;
+}
+.avantage{
+    background: linear-gradient(135deg, #e63946, #9d0208);
+    border-radius: 0;
+}

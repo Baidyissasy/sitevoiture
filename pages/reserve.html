@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SenAuto Motors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- Navbar existante -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=64&auto=format&fit=crop&ixlib=rb-4.0.3&s=aaa"
+                    alt="logo" width="36" height="36" class="rounded-circle">
+                <div>
+                    <strong class="text-danger fw-bold">SenAuto </strong>Motors
+                    <div class="small text-muted">Vente & Location de voitures - Sénégal</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="../index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/apropos.html">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/vehicule.html">Véhicules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../pages/contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-linke btn btn-danger text-white fw-bold"
+                            href="./reserve.html">Réservation</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Boutons Louer / Acheter -->
+    <section class="py-5 text-center bg-light mt-5">
+        <div class="container">
+            <h1 class="fw-bold">Réservation & Achat de véhicules</h1>
+            <p class="text-muted">Choisissez votre action :</p>
+            <a class="btn btn-danger btn-lg m-2" onclick="showSection('louer')">🚗 Louer maintenant</a>
+            <a class="btn btn-dark btn-lg m-2" onclick="showSection('acheter')">💼 Acheter maintenant</a>
+        </div>
+    </section>
+
+    <!-- SECTION LOUER -->
+    <section id="section-louer" class="reserve py-5 bg-white mt-3 d-none">
+        <div class="container">
+            <h2 class="fw-bold text-danger">🚗 Louer un véhicule</h2>
+            <hr>
+            <form id="formLouer">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nom complet</label>
+                        <input type="text" class="form-control" id="rentName" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Téléphone</label>
+                        <input type="tel" class="form-control" id="rentPhone" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Véhicule</label>
+                        <select class="form-select" id="rentModel" required>
+                            <option value="">-- Choisir --</option>
+                            <option value="Toyota Corolla" data-price="25000">Toyota Corolla — 65 000 FCFA / jour</option>
+                            <option value="Hyundai Tucson" data-price="35000">Hyundai Tucson — 35 000 FCFA / jour</option>
+                            <option value="Toyota Land" data-price="60000">Toyota Prado — 60 000 FCFA / jour</option>
+                            <option value="Ford Escape" data-price="30000">Ford Escape — 30 000 FCFA / jour</option>
+                            <option value="Mercedes C-Class" data-price="70000">Mercedes C-Class — 70 000 FCFA / jour</option>
+                            <option value="Peugeot 3008" data-price="45000">Peugeot 3008 — 45 000 FCFA / jour</option>
+                            <option value="Renault Duster" data-price="35000">Renault Duster — 35 000 FCFA / jour</option>
+                            <option value="Hyundai Santa Fe" data-price="80000">Hyundai Santa Fe — 40 000 FCFA / jour</option>
+                            <option value="Mitsubishi L200" data-price="50000">Mitsubishi L200 — 50 000 FCFA / jour</option>
+                            <option value="Kia Picanto" data-price="65000">Kia Picanto — 60 000 FCFA / jour</option>
+                            <option value="Nissan Sentra" data-price="40000">Nissan Sentra — 40 000 FCFA / jour</option>
+                            <option value="Toyota Hilux" data-price="60000">Toyota Hilux — 50 000 FCFA / jour</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Prix par jour (FCFA)</label>
+                        <input type="text" class="form-control" id="rentPrice" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date de début</label>
+                        <input type="date" class="form-control" id="rentStart" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date de fin</label>
+                        <input type="date" class="form-control" id="rentEnd" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Total à payer</label>
+                        <input type="text" class="form-control" id="rentTotal" readonly>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Options supplémentaires</label>
+                        <textarea class="form-control" id="rentOptions" rows="3"
+                            placeholder="Livraison, siège bébé, assurance..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer mt-3">
+                    <button type="reset" class="btn btn-secondary fw-bold">Annuler</button>
+                    <button type="submit" class="btn btn-danger fw-bold">Louer maintenant</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECTION ACHETER -->
+    <section id="section-acheter" class="reserve py-5 bg-light mt-3 d-none">
+        <div class="container">
+            <h2 class="fw-bold text-dark">💼 Acheter un véhicule</h2>
+            <hr>
+            <form id="formAcheter">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nom complet</label>
+                        <input type="text" class="form-control" id="buyName" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Téléphone</label>
+                        <input type="tel" class="form-control" id="buyPhone" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Véhicule</label>
+                        <select class="form-select" id="buyModel" required>
+                            <option value="">-- Choisir --</option>
+                            <option value="Toyota Corolla" data-price="6500000">Toyota Corolla — 6 500 000 FCFA</option>
+                            <option value="Hyundai Tucson" data-price="5500000">Hyundai Tucson — 5 500 000 FCFA</option>
+                            <option value="Toyota Land" data-price="6000000">Toyota Land — 6 000 000 FCFA</option>
+                            <option value="Ford Escape" data-price="3000000">Ford Escape — 3 000 000 FCFA</option>
+                            <option value="Mercedes C-Class" data-price="7000000">Mercedes C-Class — 7 000 000 FCFA</option>
+                            <option value="Peugeot 3008" data-price="4500000">Peugeot 3008 — 4 500 000 FCFA</option>
+                            <option value="Renault Duster" data-price="3500000">Renault Duster — 3 500 000 FCFA</option>
+                            <option value="Hyundai Santa Fe" data-price="8000000">Hyundai Santa Fe — 8 000 000 FCFA</option>
+                            <option value="Mitsubishi L200" data-price="5000000">Mitsubishi L200 — 5 000 000 FCFA</option>
+                            <option value="Kia Picanto" data-price="6500000">Kia Picanto — 6 500 000 FCFA</option>
+                            <option value="Nissan Sentra" data-price="4000000">Nissan Sentra — 4 000 000 FCFA</option>
+                            <option value="Toyota Hilux" data-price="6000000">Toyota Hilux — 6 000 000 FCFA</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Prix (FCFA)</label>
+                        <input type="text" class="form-control" id="buyPrice" readonly>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Options supplémentaires</label>
+                        <textarea class="form-control" id="buyOptions" rows="3"
+                            placeholder="Livraison, carte grise, assurance, accessoires..."></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Total</label>
+                        <input type="text" class="form-control" id="buyTotal" readonly>
+                    </div>
+                </div>
+                <div class="modal-footer mt-3">
+                    <button type="reset" class="btn btn-secondary fw-bold">Annuler</button>
+                    <button type="submit" class="btn btn-danger fw-bold">Acheter maintenant</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <script>
+        // Vérifier si une action est envoyée depuis véhicule.html
+        const urlParams = new URLSearchParams(window.location.search);
+        const action = urlParams.get("action");
+
+        // Si c’est "acheter" → afficher la section acheter
+        if (action === "acheter") {
+            showSection("acheter");
+            window.scrollTo(0, 400); // Optionnel : descend automatiquement
+        }
+
+        // Si c’est "louer" → afficher section louer
+        if (action === "louer") {
+            showSection("louer");
+            window.scrollTo(0, 400);
+        }
+
+        // Affichage des sections Louer / Acheter
+        function showSection(type) {
+            document.getElementById("section-louer").classList.add("d-none");
+            document.getElementById("section-acheter").classList.add("d-none");
+
+            if (type === "louer") {
+                document.getElementById("section-louer").classList.remove("d-none");
+            } else {
+                document.getElementById("section-acheter").classList.remove("d-none");
+            }
+        }
+
+
+        /* ================================
+                SECTION LOUER
+        ================================ */
+
+        // Mise à jour du prix par jour
+        document.getElementById("rentModel").addEventListener("change", function () {
+            let price = this.options[this.selectedIndex].dataset.price || 0;
+            document.getElementById("rentPrice").value = price + " FCFA";
+            calculerTotalLouer();
+        });
+
+        // Calcul du total
+        function calculerTotalLouer() {
+            let price = document.getElementById("rentModel").options[document.getElementById("rentModel").selectedIndex].dataset.price;
+            let start = new Date(document.getElementById("rentStart").value);
+            let end = new Date(document.getElementById("rentEnd").value);
+
+            if (!price || isNaN(start) || isNaN(end)) return;
+
+            let jours = (end - start) / (1000 * 60 * 60 * 24);
+
+            if (jours <= 0) {
+                document.getElementById("rentTotal").value = "Dates invalides";
+                return;
+            }
+
+            let total = jours * price;
+            document.getElementById("rentTotal").value = total + " FCFA";
+        }
+
+        document.getElementById("rentStart").addEventListener("change", calculerTotalLouer);
+        document.getElementById("rentEnd").addEventListener("change", calculerTotalLouer);
+
+
+        // Formulaire LOUER → WhatsApp ADMIN
+        document.getElementById("formLouer").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let name = document.getElementById("rentName").value;
+            let phone = document.getElementById("rentPhone").value;
+            let model = document.getElementById("rentModel").value;
+            let price = document.getElementById("rentPrice").value;
+            let start = document.getElementById("rentStart").value;
+            let end = document.getElementById("rentEnd").value;
+            let total = document.getElementById("rentTotal").value;
+            let options = document.getElementById("rentOptions").value;
+
+            alert("🎉 Votre demande a été enregistrée !");
+
+            let message =
+                `📌 *Nouvelle demande de LOCATION*\n\n` +
+                `👤 Nom client : ${name}\n` +
+                `📞 Téléphone client : ${phone}\n` +
+                `🚗 Véhicule : ${model}\n` +
+                `💰 Prix par jour : ${price}\n` +
+                `📅 Du : ${start}\n` +
+                `📅 Au : ${end}\n` +
+                `💵 Total : ${total}\n` +
+                `🔧 Options : ${options}`;
+
+            // TON NUMÉRO WHATSAPP (admin)
+            let adminNumber = "221783474027";
+
+            let whatsapp = `https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`;
+
+            setTimeout(() => {
+                window.open(whatsapp, "_blank");
+            }, 800);
+        });
+
+
+        /* ================================
+                SECTION ACHETER
+        ================================ */
+
+        document.getElementById("buyModel").addEventListener("change", function () {
+            let price = this.options[this.selectedIndex].dataset.price || 0;
+            document.getElementById("buyPrice").value = price + " FCFA";
+            document.getElementById("buyTotal").value = price + " FCFA";
+        });
+
+
+        // Formulaire ACHETER → WhatsApp ADMIN
+        document.getElementById("formAcheter").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let name = document.getElementById("buyName").value;
+            let phone = document.getElementById("buyPhone").value;
+            let model = document.getElementById("buyModel").value;
+            let price = document.getElementById("buyPrice").value;
+            let total = document.getElementById("buyTotal").value;
+            let options = document.getElementById("buyOptions").value;
+
+            alert("🎉 Votre demande d'achat est validée !");
+
+            let message =
+                `📌 *Nouvelle demande d'ACHAT*\n\n` +
+                `👤 Nom client : ${name}\n` +
+                `📞 Téléphone client : ${phone}\n` +
+                `🚗 Véhicule : ${model}\n` +
+                `💵 Prix : ${price}\n` +
+                `💰 Total : ${total}\n` +
+                `🔧 Options : ${options}`;
+
+            // TON NUMÉRO WHATSAPP
+            let adminNumber = "221783474027";
+
+            let whatsapp = `https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`;
+
+            setTimeout(() => {
+                window.open(whatsapp, "_blank");
+            }, 800);
+        });
+
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
